@@ -1,0 +1,14 @@
+import { chromium } from "/home/hatch/workspace/demobuild/recorder/node_modules/playwright/index.mjs";
+const out="/home/hatch/workspace/promptwaves-signaldesk/demo";
+const browser=await chromium.launch({headless:true, executablePath:"/home/hatch/.cache/ms-playwright/chromium-1187/chrome-linux/chrome"});
+const ctx=await browser.newContext({viewport:{width:1920,height:1080}, ignoreHTTPSErrors:true});
+const page=await ctx.newPage(); const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+await page.goto("http://127.0.0.1:3100",{waitUntil:"domcontentloaded",timeout:120000});
+await sleep(2500); await page.screenshot({path:out+"/shot1.png"});
+await page.evaluate(()=>window.scrollTo(0,900)); await sleep(1200); await page.screenshot({path:out+"/shot2.png"});
+await page.evaluate(()=>window.scrollTo(0,2100)); await sleep(1200); await page.screenshot({path:out+"/shot3.png"});
+const btn=page.locator('button:has-text("Real shock")'); await btn.scrollIntoViewIfNeeded(); await sleep(800);
+await page.screenshot({path:out+"/shot4.png"});
+await btn.click(); await sleep(1500); await page.screenshot({path:out+"/shot5.png"});
+await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight)); await sleep(1200); await page.screenshot({path:out+"/shot6.png"});
+console.log("done"); await browser.close();
