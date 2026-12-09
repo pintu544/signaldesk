@@ -1,6 +1,19 @@
-# DESIGN — SignalDesk
-Architecture: Next.js/TypeScript single app. Pure-TS engine (no DB): `fixtures/dataset.json` (seeded synthetic, schema-documented) → ingest/adapter → evidence extraction (verbatim claims + doc/passage refs) → manipulation firewall (tiering, dedupe/burst hype, injection patterns, corroboration) → quant signals (momentum, volatility, results surprise) → agents (Bull/Bear/Sceptic score evidence; Judge fixed-weight aggregate) → calibrated forecast (shrinkage + 35–65% cap) → portfolio optimiser (caps, vol targeting, stress, backtest) → UI (desk view, company thesis, debate, quarantine queue, portfolio, Market Shock panel, Hindi toggle).
-Data model: Company{code,sector,prices[]}, Document{id,company,tier,type,passages[]}, Claim{text,docId,passage,verified}, FeedItem{source,tier,text,flags[]}, Forecast{company,p,drivers[]}, Position{company,weight}.
-API: all client/engine-side; `runDesk(dataset, extraFeedItem?) → DeskResult` pure function (judge re-run = same function + injected item). Optional LLM polish endpoint behind env flag, extractive fallback.
-Key decisions: deterministic-first (trust criteria, cost, reproducibility) over LLM-first (hallucination risk); fixture+adapter over waiting for dataset (none published; WhatsApp check pending); single app over services (tonight's 23:00 Hack2Skill target).
-Risks: dataset schema surprise (adapter isolates it); debate feels templated (evidence-specific drivers + transcript design); calibration judged on sealed data (shrinkage is the defence).
+# SignalDesk architecture
+
+## Architecture and contracts
+
+The fixture or organiser JSON passes through `adaptDataset(input: unknown): Dataset`. `runDesk(dataset, extraFeedItems?)` consumes validated documents and returns ranked forecasts, audit decisions and portfolio analytics without mutating inputs. Next.js serves the desk at `/`. The client replays extra documents against the same frozen base dataset. Presets and custom input are ephemeral.
+
+A dataset provides version, provenance, ordered dates, benchmark closes, companies with closes and dated results, and documents with kind, issuer scope, publisher, origin, publication date and passages. Optional extraction candidates identify a passage index so the engine can test the exact substring. The adapter validates alignment, references and numeric ranges.
+
+Quantitative inputs use a 20-session relative return, annualised daily-return volatility and the latest dated earnings surprise. Fixed Bull, Bear, Sceptic and quant weights feed a shrinkage rule. Text rules flag suspicious instructions and hype, and verify matching events against canonical origins and distinct quotes before admitting corroborated effects. The historical simulation uses price-only signals and rolling, prior-close weights to avoid future evidence.
+
+## Audience research and interface
+
+Watchlist research puts issuer navigation and source categories next to one another. A desk table with a nearby thesis and a dedicated evidence view applies that pattern. Hindi education material motivates an everyday-language forecast summary. Risk disclosures stay visible beside the forecast and the paper portfolio. See [research.md](research.md) for sources.
+
+Use an uncluttered navy, off-white and teal palette with a consistent table grid and readable numeric columns. At narrow widths, open the selected thesis below the company list with intentional focus and scrolling. Use a separate Market Shock panel with its own classification and cited audit trail. Portfolio stress and historical performance sit together.
+
+## Risks
+
+Treat provenance as supplied metadata and collapse matching origins and copies. Guard literal claim matching at runtime. State the lack of sealed outcomes and disclose zero modeled costs and the limited price-only replay. Validate organiser imports and show their declared provenance in the UI.

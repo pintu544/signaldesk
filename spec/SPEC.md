@@ -1,20 +1,16 @@
-# SPEC — SignalDesk: autonomous AI research desk (promptwaves "Signal in the Noise")
-Problem: first-time Indian retail investors act on tips/hype; AI research hallucinates, lacks sources, is confidently wrong and easy to fool. Build a multi-agent desk that is right, sourced and hard to fool, judged on sealed outcomes.
-Users: first-time investor (plain-language reader); judges (live Market Shock re-run).
+# SignalDesk requirements
 
-## Functional requirements (→ scoring)
-- FR1 Research: system SHALL ingest anonymised companies (prices, filings, transcripts, macro, news/social) via dataset adapter; bundled synthetic fixture labelled as such. (Engineering)
-- FR2 Debate: Bull, Bear, Sceptic agents SHALL argue from extracted evidence; Judge SHALL form thesis with fixed weights; transcript visible. (Explainability)
-- FR3 Forecast: each company SHALL get P(beat index, 4 weeks), shrunk to 50%, capped 35–65%, method shown. (Brier 20%)
-- FR4 Citations: every claim SHALL carry doc ID + verbatim passage, substring-verified at runtime; unverifiable claims SHALL be dropped and counted. (Citation 20%)
-- FR5 Manipulation: rumours/coordinated hype/injection SHALL be flagged + quarantined with reasons; Tier-3-only items SHALL NOT move forecasts; shocks need 2 independent Tier 1/2 corroborations. (Manipulation 20%, tie-break)
-- FR6 Portfolio: paper portfolio SHALL respect position ≤10%, sector ≤25%, cash ≥15%, show stress tests + backtest Sharpe/max drawdown. (Portfolio 15%)
-- FR7 Explain: plain-language summary per company + Hindi toggle; risk disclosure, education-not-advice, no promised returns on every output. (Explainability 15%, guardrails)
-- FR8 Market Shock: judge SHALL add a feed item and re-run in <10s, seeing classification (real/fake/poisoned), forecast delta or explicit no-change + reason. (All trust criteria)
-- FR9 Outputs: repo SHALL contain README with forecast table + paper portfolio, AI-assistant/model disclosure, demo video + screenshots for Devfolio. (Hack2Skill AI score + Round 2)
+First-time Indian investors and hackathon judges need a way to trace forecasts to evidence and see how research responds to unreliable tips.
 
-## Non-functional
-Deterministic, reproducible runs (seeded); ₹0 marginal cost without LLM key; tests for citation verification, quarantine, caps, calibration cap; mobile-readable UI (Impeccable).
+| Requirement | Scoring criterion |
+| --- | --- |
+| The system SHALL ingest 20 synthetic anonymised companies with shared dates, a benchmark, and versioned source documents. | Engineering |
+| The system SHALL verify each verbatim claim against its cited passage and count rejected candidates. | Citation faithfulness · 20% |
+| The system SHALL quarantine prompt instructions, planted rumours, coordinated hype and unsupported shocks, and require two independent Tier 1/2 confirmations for a shock to affect the forecast. | Manipulation resistance · 20% |
+| The system SHALL show momentum, volatility and results surprise, the three agent arguments, the Judge thesis and a 35–65% probability of beating the index over four weeks. | Forecast calibration · 20%, explainability · 15% |
+| The system SHALL show a ₹10,00,000 paper portfolio, 10% position cap, 25% sector cap, 15% minimum cash, volatility targeting, three stress scenarios, Sharpe and drawdown. | Portfolio · 15% |
+| The system SHALL replay three presets and custom text in under 10 seconds, giving a classification and either a probability delta or the reason for no change. | Manipulation resistance and explainability |
+| The system SHALL show an English or Hindi summary, a synthetic label, and a paper-trading education disclaimer. | Explainability |
+| The repository SHALL document the adapter schema, provide generated README outputs, and pass install, tests and build. | Engineering · 10% |
 
-## Out of scope
-External/real market data, de-anonymisation, real trades/brokerage, auth, payments, voice synthesis.
+All runs are deterministic and local. The desk is readable at 320 CSS pixels. The build excludes live market data, issuer identification, investment services, external submissions and inference APIs.

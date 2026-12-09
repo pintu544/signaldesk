@@ -25,3 +25,11 @@ Plus Hack2Skill AI evaluator (weight unstated) reads the repo tonight → README
 1. Dataset never arrives / arrives in WhatsApp only → build dataset adapter + seeded synthetic fixture (labelled synthetic, anonymised codes like Company A17); real dataset drops in without code change. Never use external market data (rule) and never de-anonymise (disqualification).
 2. Live Market Shock at judging: judges add a feed item and re-run → pipeline must be one-click, fast (<10s), and show forecast delta or explicit no-change with reason.
 3. AI-assistant disclosure required in README; declare models/stack. Paper trades only, education-not-advice disclosures everywhere.
+
+## Local implementation research · 9 December 2026
+
+- The official App Router setup and CLI docs describe `next build`, `next start`, and the production PORT environment variable. [Installation](https://nextjs.org/docs/app/getting-started/installation) · [CLI](https://nextjs.org/docs/app/api-reference/cli/next)
+- The App Service Node guide describes Linux containers forwarding to the configured PORT. [App Service Node configuration](https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs)
+- A watchlist research product scopes filings, transcripts and news to the issuers under review. SignalDesk keeps issuer selection beside its thesis and evidence. [Watchlist research documentation](https://www.koyfin.com/help/release-notes/watchlist-news/)
+- Hindi retail education material supports a Hindi plain-language summary. Public investor-education material emphasizes losses as an ordinary investment risk. [Hindi education materials](https://zerodha-common.s3.ap-south-1.amazonaws.com/Varsity/Modules/Module1_Hindi.pdf#page=78) · [Investor education booklet](https://investor.sebi.gov.in/pdf/downloadable-documents/Financial%20Education%20Booklet%20-%20English.pdf)
+- Modern Web Guidance responsive-table and form-factor guides informed semantic table headers, narrow-screen labels, keyboard navigation and touch targets.
