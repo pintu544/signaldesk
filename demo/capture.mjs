@@ -1,6 +1,6 @@
-import { chromium } from "/home/hatch/workspace/demobuild/recorder/node_modules/playwright/index.mjs";
-const out="/home/hatch/workspace/promptwaves-signaldesk/demo";
-const browser=await chromium.launch({headless:true, executablePath:"/home/hatch/.cache/ms-playwright/chromium-1187/chrome-linux/chrome"});
+import { chromium } from "workspace/demobuild/recorder/node_modules/playwright/index.mjs";
+const out="workspace/promptwaves-signaldesk/demo";
+const browser=await chromium.launch({headless:true, executablePath:"~/.cache/ms-playwright/chromium-1187/chrome-linux/chrome"});
 const ctx=await browser.newContext({viewport:{width:1920,height:1080}, ignoreHTTPSErrors:true});
 const page=await ctx.newPage(); const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 await page.goto("http://127.0.0.1:3100",{waitUntil:"domcontentloaded",timeout:120000});

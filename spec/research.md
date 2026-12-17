@@ -3,7 +3,7 @@
 ## Source of truth
 - Devfolio mail 9 Dec 18:02 IST: "We're Live!" → Participant Handbook (Google Drive PDF, 8 pp., saved in hidden_files/). Problem: **"Signal in the Noise"**.
 - Handbook facts: online, team 1–5, ₹40,000 cash pool, one common problem statement.
-- **Dataset gap:** handbook describes a shared anonymised dataset (~50 NSE companies, prices/volumes/filings/results/transcripts, macro events, news/social feed with planted rumours, sealed 4–8 weeks after cut-off T) but contains **no dataset link**. Checked: all 3 Devfolio mails, promptwaves.devfolio.co, hack2skill.com/event/promptwars-x-jsmyn_labs — no dataset anywhere public. Remaining channel: mandatory WhatsApp group (Pintu must check / share link if posted there).
+- **Dataset gap:** handbook describes a shared anonymised dataset (~50 NSE companies, prices/volumes/filings/results/transcripts, macro events, news/social feed with planted rumours, sealed 4–8 weeks after cut-off T) but contains **no dataset link**. Checked: all 3 Devfolio mails, promptwaves.devfolio.co, hack2skill.com/event/promptwars-x-jsmyn_labs — no dataset anywhere public. Remaining channel: mandatory WhatsApp group (the maintainer must check / share link if posted there).
 - Deadline conflicts (all IST, 10 Dec): reminder mail 18:00; task-safe 20:00; handbook Round 2 Devfolio 22:00. Handbook also: **Round 1 Hack2Skill preferably 9 Dec 23:00, late accepted, AI evaluator score counts in final results.** Plan protects all: repo+Hack2Skill tonight, Devfolio filed Thu before 12:00 BuildFest start.
 
 ## Scoring (handbook p.4) → where wins come from
